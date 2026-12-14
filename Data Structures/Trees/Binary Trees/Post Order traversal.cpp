@@ -56,6 +56,32 @@ vector<ll> postOrder(BT *root)
     return postOrderNodes;
 }
 
+---------------------
+// Iterative - Same style as InOrder traversal code
+vector<ll> postOrder(BT *root)
+{
+    vector<ll> postOrderNodes;
+    stack<BT *> stk;
+    BT *curr = root;
+
+    while (curr != nullptr || !stk.empty())
+    {
+        while (curr != nullptr)
+        {
+            postOrderNodes.push_back(curr->data);
+            stk.push(curr);
+            curr = curr->right;
+        }
+
+        curr = stk.top();
+        stk.pop();
+        curr = curr->left;
+    }
+    reverse(postOrderNodes.begin(), postOrderNodes.end());
+
+    return postOrderNodes;
+}
+
 -----------------------
 Morris Post order traversal
 
