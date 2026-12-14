@@ -52,6 +52,30 @@ vector<ll> preOrder(BT *root)
     
     return preOrderNodes;
 }
+---------------------
+// Iterative - Same style as Inorder traversal code
+vector<ll> preOrder(BT *root)
+{
+    vector<ll> preOrderNodes;
+    stack<BT *> stk;
+    BT *curr = root;
+
+    while (curr != nullptr || !stk.empty())
+    {
+        while (curr != nullptr)
+        {
+            preOrderNodes.push_back(curr->data);
+            stk.push(curr);
+            curr = curr->left;
+        }
+
+        curr = stk.top();
+        stk.pop();
+        curr = curr->right;
+    }
+
+    return preOrderNodes;
+}
 
 -----------------------
 Morris Pre order traversal
