@@ -21,7 +21,8 @@ vector<ll> leftSideView(TreeNode *root)
             auto p = qe.front();
             qe.pop();
 
-            leftNode = p->val;
+            if (currLevel == (ll) qe.size() - 1)
+                leftNode = p->val;
 
             if (p->right)
             {
