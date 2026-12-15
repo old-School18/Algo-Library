@@ -10,7 +10,7 @@ ll maxPathSumRecurse(BT *root, ll &maxPath)
     }
 
     ll leftMaxPath = max(0ll, maxPathSumRecurse(root->left, maxPath));
-    ll rightMaxPath = max(maxPathSumRecurse);
+    ll rightMaxPath = max(0ll, maxPathSumRecurse(root->right, maxPath));
 
     maxPath = max(maxPath, root->data + leftMaxPath + rightMaxPath);
     return root->data + max(leftMaxPath, rightMaxPath);
