@@ -10,19 +10,33 @@ void boundaryBTRecurse(BT *root, bool isLeftBoundary, bool isRightBoundary, vect
     }
 
     bool isLeafNode = !root->left && !root->right;
-    if ((isLeftBoundary && !isLeafNode) || isLeafNode)
+
+    if (isLeafNode)
+    {
+        boundary.push_back(root->data);
+        return;
+    }
+
+    if (isLeftBoundary)
     {
         boundary.push_back(root->data);
     }
 
-    boundaryBTRecurse(root->left, isLeftBoundary, isRightBoundary && !root->right, boundary);
-    boundaryBTRecurse(root->right, isLeftBoundary && !root->left, isRightBoundary, boundary);
+    bool isLeftChildLeftBoundary = isLeftBoundary;
+    bool isRightChildLeftBoundary = isLeftBoundary && root->left == nullptr;
+    bool isRightChildRightBoundary = isRightBoundary;
+    bool isLeftChildRightBoundary = isRightBoundary && root->right == nullptr;
 
-    if (isRightBoundary && !isLeafNode)
+    boundaryBTRecurse(root->left, isLeftChildLeftBoundary, isLeftChildRightBoundary, boundary);
+    boundaryBTRecurse(root->right, isRightChildLeftBoundary, isRightChildRightBoundary, boundary);
+
+    if (isRightBoundary)
     {
         boundary.push_back(root->data);
     }
+    return;
 }
+
 vector<ll> boundaryBT(BT *root)
 {
     vector<ll> boundary;
