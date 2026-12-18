@@ -10,8 +10,8 @@ void inOrderDLLRecurse(BT *root, BT *&head, BT *&prev)
         return;
     }
 
-    BT *rightChild = root->right;
     inOrderDLLRecurse(root->left, head, prev);
+
     if (!head)
     {
         head = root;
@@ -23,7 +23,8 @@ void inOrderDLLRecurse(BT *root, BT *&head, BT *&prev)
 
     root->left = prev;
     prev = root;
-    inOrderDLLRecurse(rightChild, head, prev);
+
+    inOrderDLLRecurse(root->right, head, prev);
 }
 
 BT *inOrderDLL(BT *root)
