@@ -1,4 +1,4 @@
-// Time Complexity: O(n)
+ f// Time Complexity: O(n)
 // Memory Complexity: O(1) Morris | O(h) otherwise where h = tree height
 // Binary tree to in order single Linked list
 
@@ -10,8 +10,8 @@ void inOrderLLRecurse(BT *root, BT *&head, BT *&prev)
         return;
     }
 
-    BT *rightChild = root->right;
     inOrderLLRecurse(root->left, head, prev);
+
     if (!head)
     {
         head = root;
@@ -20,10 +20,10 @@ void inOrderLLRecurse(BT *root, BT *&head, BT *&prev)
     {
         prev->right = root;
     }
-
     root->left = nullptr;
     prev = root;
-    inOrderLLRecurse(rightChild, head, prev);
+
+    inOrderLLRecurse(root->right, head, prev);
 }
 
 BT *inOrderLL(BT *root)
