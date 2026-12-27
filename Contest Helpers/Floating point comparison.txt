@@ -1,0 +1,58 @@
+// Compare Two floating point variables
+
+// C++
+const ld EPS = 1e-9;
+
+// Absolute epsilon comparisons
+bool equal(ld a, ld b) {
+    return abs(a - b) <= EPS;
+}
+
+bool notEqual(ld a, ld b) {
+    return !equal(a, b);
+}
+
+bool lessThan(ld a, ld b) {
+    return b - a > EPS;
+}
+
+bool greaterThan(ld a, ld b) {
+    return a - b > EPS;
+}
+
+bool lessThanEqualTo(ld a, ld b) {
+    return !greaterthan(a, b);
+}
+
+bool greaterThanEqualTo(ld a, ld b) {
+    return !lessthan(a, b);
+}
+
+
+// Java
+static final double EPS = 1e-9;
+
+// Absolute epsilon comparisons
+static boolean equal(double a, double b) {
+    return Math.abs(a - b) <= EPS;
+}
+
+static boolean notEqual(double a, double b) {
+    return !equal(a, b);
+}
+
+static boolean lessThan(double a, double b) {
+    return b - a > EPS;
+}
+
+static boolean greaterThan(double a, double b) {
+    return a - b > EPS;
+}
+
+static boolean lessThanEqualTo(double a, double b) {
+    return !greaterthan(a, b);
+}
+
+static boolean greaterThanEqualTo(double a, double b) {
+    return !lessthan(a, b);
+}
